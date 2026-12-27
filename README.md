@@ -80,7 +80,7 @@ SQL concepts used:
 | Total Records | 9,994 |
 | Total Orders | 5,009 |
 | Customers | 793 |
-| Products | 1,894 |
+| Unique Product IDs | 1,862 |
 | Total Quantity Sold | 37,873 |
 | Total Sales | $2,297,200.86 |
 | Total Profit | $286,397.02 |
@@ -88,12 +88,12 @@ SQL concepts used:
 
 ## Key Business Insights
 
-- **Best Performing Region:** West generated the highest profit.
-- **Best Performing Category:** Technology contributed the largest share of total profit.
-- **Low Profit Category:** Furniture had a much lower profit margin compared to other categories.
-- **Discount Impact:** Higher discounts often resulted in losses.
-- **Customer Retention:** Most customers placed multiple orders.
-- **Sales vs Profit:** High sales do not always mean high profit.
+- **Discounts:** Lines discounted above 20% had about $363K in sales but lost about $135K. Recommendation: require approval above 20% and test the effect on sales volume.
+- **Furniture:** Margin is only 2.5%, compared with about 17% for Technology and Office Supplies. Recommendation: review Furniture pricing and discounts.
+- **Loss Makers:** Tables lost about $17.7K overall, and Furniture in the Central region lost about $2.9K. Recommendation: review these first.
+- **Best Performers:** West earned the most profit (about $108K, 14.9% margin), and Technology contributed about 51% of total profit.
+- **Sales vs Profit:** Machines sold about $189K but earned only a 1.8% margin.
+- **Repeat Purchases:** 98.5% of customers ordered more than once during 2014–2017.
 
 ## Data Visualizations
 
@@ -154,7 +154,7 @@ Retail-SQL-Analysis/
 ### Prerequisites
 - Python 3.13
 - MySQL Server 8.0
-- MySQL Workbench
+- MySQL Workbench (optional)
 - Git
 
 ### Step 1: Clone the Repository
@@ -190,20 +190,15 @@ DB_NAME=retail_sales
 
 ### Step 4: Run the Python and SQL Scripts
 
-Follow the project stages in order:
+Run these from the project root, in order. The Python scripts execute the required SQL files, so you don't need to run them by hand.
 
-1. Run `01_inspect_csv.py` to inspect the dataset.
-2. Run `02_load_raw.py` to load the raw data.
-3. Execute `01_create_raw_table.sql` to create the raw database table.
-4. Execute `02_create_schema.sql` to clean and organize the data.
-5. Execute `03_checks_and_reconcile.sql` to verify the data.
-6. Run `03_transform_and_check.py` for transformation checks.
-7. Execute `04_analysis_queries.sql` to perform SQL analysis.
-8. Run `04_run_queries.py` to display the query results.
-9. Execute `05_views.sql` to create the SQL views.
-10. Run `05_make_charts.py` to generate the charts.
-
-**Note:** Configure the database connection before running the scripts. Follow the dependencies between the Python and SQL stages.
+```bash
+python scripts/01_inspect_csv.py         # optional: inspect the raw data
+python scripts/02_load_raw.py            # create the database and load raw data
+python scripts/03_transform_and_check.py # build clean tables and verify them
+python scripts/04_run_queries.py         # run the 10 analysis queries
+python scripts/05_make_charts.py         # create the views and charts
+```
 
 ## What I Learned
 
@@ -225,4 +220,3 @@ Through this project, I gained practical experience in:
 B.Tech Computer Science and Engineering
 
 GitHub: [Trishul-Konakalla](https://github.com/Trishul-Konakalla)
-
