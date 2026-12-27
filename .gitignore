@@ -1,0 +1,14 @@
+# Secrets and local environment config
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db

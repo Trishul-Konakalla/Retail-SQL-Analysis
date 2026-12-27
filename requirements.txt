@@ -1,0 +1,5 @@
+pandas==3.0.3
+PyMySQL==2.2.8
+cryptography
+python-dotenv
+matplotlib==3.11.1
